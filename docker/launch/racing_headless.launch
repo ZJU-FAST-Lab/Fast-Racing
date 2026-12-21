@@ -1,0 +1,9 @@
+<!-- Headless equivalent of <track>.sh: the upstream track launch (AirSim bridge, global map node,
+     waypoint generator, CPU SE(3) planner), the trajectory server and the controller, without
+     plan_manage/visualize.launch (RViz). -->
+<launch>
+  <arg name="track" default="zhangjiajie"/>
+  <include file="$(find plan_manage)/launch/$(arg track).launch"/>
+  <include file="$(find traj_server)/launch/traj_server.launch"/>
+  <include file="$(find Ctrl)/launch/ctrl_md.launch"/>
+</launch>
